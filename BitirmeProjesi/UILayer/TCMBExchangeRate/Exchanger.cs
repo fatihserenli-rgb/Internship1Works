@@ -6,15 +6,14 @@ using System.Xml.Linq;
 
 namespace TcmbKurUygulamasi
 {
-    // Kurları saklayacağımız model sınıfı
     public class CurrencyRate
     {
         public string Code { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
-        public decimal ForexBuying { get; set; }     // Döviz Alış
-        public decimal ForexSelling { get; set; }    // Döviz Satış
-        public decimal? BanknoteBuying { get; set; } // Efektif Alış (Varsa)
-        public decimal? BanknoteSelling { get; set; } // Efektif Satış (Varsa)
+        public decimal ForexBuying { get; set; }
+        public decimal ForexSelling { get; set; }
+        public decimal? BanknoteBuying { get; set; }
+        public decimal? BanknoteSelling { get; set; }
     }
 
     public class TcmbKurService
@@ -26,13 +25,8 @@ namespace TcmbKurUygulamasi
         {
             try
             {
-                // 1. TCMB'den XML verisini çekiyoruz
                 var xmlString = await _httpClient.GetStringAsync(TcmbUrl);
-
-                // 2. XML'i bellekte parse ediyoruz
                 var xdoc = XDocument.Parse(xmlString);
-
-                // 3. USD ve EUR kurlarını ayıklıyoruz
                 var usd = ParseCurrency(xdoc, "USD");
                 var eur = ParseCurrency(xdoc, "EUR");
 
@@ -47,13 +41,11 @@ namespace TcmbKurUygulamasi
 
         private CurrencyRate? ParseCurrency(XDocument doc, string currencyCode)
         {
-            // CurrencyCode özniteliğine göre ilgili XML düğümünü buluyoruz
             var element = doc.Root?.Elements("Currency")
                 .FirstOrDefault(e => e.Attribute("CurrencyCode")?.Value == currencyCode);
 
             if (element == null) return null;
 
-            // TCMB verilerinde ondalık ayracı nokta (.) olduğu için InvariantCulture kullanıyoruz
             var culture = CultureInfo.InvariantCulture;
 
             return new CurrencyRate

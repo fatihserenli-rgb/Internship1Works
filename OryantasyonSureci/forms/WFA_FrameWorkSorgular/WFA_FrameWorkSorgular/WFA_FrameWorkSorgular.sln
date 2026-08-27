@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32210.238
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WFA_FrameWorkSorgular", "WFA_FrameWorkSorgular\WFA_FrameWorkSorgular.csproj", "{D605B1C2-9C47-4065-87C5-BE7A4F079B9F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D605B1C2-9C47-4065-87C5-BE7A4F079B9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D605B1C2-9C47-4065-87C5-BE7A4F079B9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D605B1C2-9C47-4065-87C5-BE7A4F079B9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D605B1C2-9C47-4065-87C5-BE7A4F079B9F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {90F21C05-B287-465C-BCDD-70A18FB41680}
+	EndGlobalSection
+EndGlobal

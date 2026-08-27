@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TcmbKurUygulamasi;
 using Teknoroma.Business.Concrete;
 
 namespace UILayer.Forms
@@ -36,7 +37,7 @@ namespace UILayer.Forms
             dgvCart.DataSource = _cart;
             dgvCart.AllowUserToAddRows = false;
 
-            lblTotalAmount.Text = "0.00 YTL";
+            lblTotalAmount.Text = "0.00 TL";
 
             if(_user.Role.RoleName == "Mobil Satış") cmbKasa.Visible = false;
         }
@@ -72,12 +73,14 @@ namespace UILayer.Forms
 
 
 
-        private void CalculateTotal()
+        private async void CalculateTotal()
         {
+            var service = new TcmbKurService();
+            var (usd, eur) = await service.GetUsdAndEurRatesAsync();
             decimal total = _cart.Sum(x => x.TotalPrice);
             lblTotalAmount.Text = $"{total:N2} TL";
-            label17.Text = Math.Round(total / 40, 2).ToString();
-            label18.Text = Math.Round(total / 45, 2).ToString();
+            label17.Text = Math.Round(total / usd.ForexBuying).ToString();
+            label18.Text = Math.Round(total / eur.ForexBuying).ToString();
         }
 
         private void btnAddToCart_Click(object sender, EventArgs e)

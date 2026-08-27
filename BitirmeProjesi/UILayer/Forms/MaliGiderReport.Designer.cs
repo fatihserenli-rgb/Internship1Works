@@ -114,7 +114,7 @@
             // cmbExpenseTypeFilter
             // 
             cmbExpenseTypeFilter.FormattingEnabled = true;
-            cmbExpenseTypeFilter.Items.AddRange(new object[] { "Tümü", "Maaş ve Prim Ödemesi", "Fatura", "Teknik Altyapı", "Diğer" });
+            cmbExpenseTypeFilter.Items.AddRange(new object[] { "Tümü", "Maaş ve Prim Ödemesi", "Tedarikçi Ürün Alımı", "Fatura", "Teknik Altyapı", "Diğer" });
             cmbExpenseTypeFilter.Location = new Point(132, 58);
             cmbExpenseTypeFilter.Name = "cmbExpenseTypeFilter";
             cmbExpenseTypeFilter.Size = new Size(250, 28);

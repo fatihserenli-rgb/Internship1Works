@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TcmbKurUygulamasi;
 using Teknoroma.Business.Concrete;
 
 namespace UILayer.Forms
@@ -37,7 +38,7 @@ namespace UILayer.Forms
             LoadExpenses();
         }
 
-        private void LoadExpenses()
+        private async void LoadExpenses()
         {
             try
             {
@@ -46,15 +47,16 @@ namespace UILayer.Forms
                 string selectedType = cmbExpenseType.SelectedItem?.ToString();
 
                 var expenses = _expenseService.GetExpensesByFilter(startDate, endDate, selectedType);
-
+                var service = new TcmbKurService();
+                var (usd, eur) = await service.GetUsdAndEurRatesAsync();
                 var listData = expenses.Select(x => new
                 {
                     Id = x.Id,
                     Tarih = x.ExpenseDate.ToString("dd.MM.yyyy HH:mm"),
                     GiderDetayi = x.ExpenseType,
                     TutarYTL = x.Amount,
-                    KurUSD = x.ExchangeRateUSD,
-                    KurEUR = x.ExchangeRateEUR
+                    KurUSD = usd.ForexBuying,
+                    KurEUR = eur.ForexBuying
                 }).ToList();
 
                 dgvExpenses.DataSource = listData;

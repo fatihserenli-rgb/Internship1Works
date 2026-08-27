@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TcmbKurUygulamasi;
 using Teknoroma.Business.Concrete;
 
 namespace UILayer.Forms
@@ -65,7 +66,7 @@ namespace UILayer.Forms
             numTotalCost.Value = 0;
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private async void button2_Click(object sender, EventArgs e)
         {
             if (_cart.Count == 0)
             {
@@ -92,14 +93,15 @@ namespace UILayer.Forms
 
                     totalExpenseAmount += item.TotalCost;
                 }
-
+                var service = new TcmbKurService();
+                var (usd, eur) = await service.GetUsdAndEurRatesAsync();
                 Expense newExpense = new Expense
                 {
                     ExpenseType = "Tedarikçi Ürün Alımı",
                     Amount = totalExpenseAmount,
                     ExpenseDate = transactionDate,
-                    ExchangeRateUSD = 40,
-                    ExchangeRateEUR = 45
+                    ExchangeRateUSD = usd.ForexBuying,
+                    ExchangeRateEUR = eur.ForexBuying
                 };
                 _expenseService.AddExpense(newExpense);
 

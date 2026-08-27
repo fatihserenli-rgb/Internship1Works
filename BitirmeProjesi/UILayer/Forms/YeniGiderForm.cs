@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TcmbKurUygulamasi;
 using Teknoroma.Business.Concrete;
 
 namespace UILayer.Forms
@@ -20,15 +21,18 @@ namespace UILayer.Forms
         }
 
         private ExpenseManager _expenseService = new ExpenseManager();
-        private void YeniGiderForm_Load(object sender, EventArgs e)
+        private async void YeniGiderForm_Load(object sender, EventArgs e)
         {
             if (cmbExpenseType.Items.Count > 0)
             {
                 cmbExpenseType.SelectedIndex = 0;
             }
 
-            numUsdRate.Value = 40.00m;
-            numEurRate.Value = 45.00m;
+            var service = new TcmbKurService();
+            var (usd, eur) = await service.GetUsdAndEurRatesAsync();
+
+            numUsdRate.Value = usd.ForexBuying;
+            numEurRate.Value = eur.ForexBuying;
         }
         
         private void btnSave_Click(object sender, EventArgs e)

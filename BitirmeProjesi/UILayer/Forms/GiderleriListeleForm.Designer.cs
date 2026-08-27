@@ -113,7 +113,7 @@
             // cmbExpenseType
             // 
             cmbExpenseType.FormattingEnabled = true;
-            cmbExpenseType.Items.AddRange(new object[] { "Maaş ve Prim Ödemesi", "Fatura (Elektrik, Su, İnternet)", "Teknik Altyapı ve Sunucu", "Kırtasiye ve Ofis", "Diğer" });
+            cmbExpenseType.Items.AddRange(new object[] { "Maaş ve Prim Ödemesi", "Fatura (Elektrik, Su, İnternet)", "Tedarikçi Ürün Alımı", "Teknik Altyapı ve Sunucu", "Kırtasiye ve Ofis", "Diğer" });
             cmbExpenseType.Location = new Point(129, 26);
             cmbExpenseType.Name = "cmbExpenseType";
             cmbExpenseType.Size = new Size(250, 28);

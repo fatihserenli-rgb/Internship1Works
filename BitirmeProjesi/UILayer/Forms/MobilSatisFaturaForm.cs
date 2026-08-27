@@ -28,7 +28,7 @@ namespace UILayer.Forms
         private int _selectedSaleId = 0;
         private void MobilSatisFaturaForm_Load(object sender, EventArgs e)
         {
-            lblTotalAmount.Text = "0.00 YTL";
+            lblTotalAmount.Text = "0.00 TL";
             LoadPendingOrders();
         }
 
@@ -84,7 +84,7 @@ namespace UILayer.Forms
 
             _selectedSaleId = 0;
             dgvOrderDetails.DataSource = null;
-            lblTotalAmount.Text = "0.00 YTL";
+            lblTotalAmount.Text = "0.00 TL";
         }
 
         private void dgvPendingOrders_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -105,7 +105,7 @@ namespace UILayer.Forms
                 dgvOrderDetails.DataSource = details;
 
                 decimal totalAmount = details.Sum(x => x.Toplam);
-                lblTotalAmount.Text = $"{totalAmount:N2} YTL";
+                lblTotalAmount.Text = $"{totalAmount:N2} TL";
             }
         }
 

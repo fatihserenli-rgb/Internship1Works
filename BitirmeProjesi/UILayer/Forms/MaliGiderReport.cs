@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TcmbKurUygulamasi;
 using Teknoroma.Business.Concrete;
 using Teknoroma.DataAccess;
 
@@ -33,7 +34,7 @@ namespace UILayer.Forms
             btnGenerateReport.PerformClick();
         }
 
-        private void btnGenerateReport_Click(object sender, EventArgs e)
+        private async void btnGenerateReport_Click(object sender, EventArgs e)
         {
             try
             {
@@ -44,26 +45,29 @@ namespace UILayer.Forms
 
                 var expenses = _expenseService.GetExpensesByFilter(startDate, endDate, selectedType);
 
+                var service = new TcmbKurService();
+                var (usd, eur) = await service.GetUsdAndEurRatesAsync();
+
                 var reportData = expenses.Select(x => new
                 {
                     Tarih = x.ExpenseDate.ToString("dd.MM.yyyy"),
                     GiderDetayi = x.ExpenseType,
-                    TutarYTL = x.Amount,
+                    TutarTL = x.Amount,
 
-                    UsdKuru = x.ExchangeRateUSD,
-                    EurKuru = x.ExchangeRateEUR,
+                    UsdKuru = usd.ForexBuying,
+                    EurKuru = eur.ForexBuying,
 
-                    UsdKarsiligi = x.ExchangeRateUSD > 0 ? Math.Round(x.Amount / x.ExchangeRateUSD, 2) : 0,
-                    EurKarsiligi = x.ExchangeRateEUR > 0 ? Math.Round(x.Amount / x.ExchangeRateEUR, 2) : 0
+                    UsdKarsiligi = usd.ForexBuying > 0 ? Math.Round(x.Amount / usd.ForexBuying, 2) : 0,
+                    EurKarsiligi = eur.ForexBuying > 0 ? Math.Round(x.Amount / eur.ForexBuying, 2) : 0
                 }).ToList();
 
                 dgvExpenseReport.DataSource = reportData;
 
-                decimal totalYTL = reportData.Sum(x => x.TutarYTL);
-                decimal totalUSD = reportData.Sum(x => x.UsdKarsiligi);
-                decimal totalEUR = reportData.Sum(x => x.EurKarsiligi);
+                decimal totalTL = reportData.Sum(x => x.TutarTL);
+                decimal totalUSD = reportData.Sum(x => usd.ForexBuying);
+                decimal totalEUR = reportData.Sum(x => eur.ForexBuying);
 
-                lblTotalYTL.Text = $"Toplam TL: {totalYTL:N2} ₺";
+                lblTotalYTL.Text = $"Toplam TL: {totalTL:N2} ₺";
                 lblTotalUSD.Text = $"Toplam USD: {totalUSD:N2} $";
                 lblTotalEUR.Text = $"Toplam EUR: {totalEUR:N2} €";
             }
